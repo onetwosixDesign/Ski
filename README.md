@@ -4,9 +4,9 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.1.2** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.58** | [firmware/ski-control.bin](firmware/ski-control.bin) |
-| Daughter board firmware | **1.0.3** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
+| App (Windows) | **1.2.3** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.69** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
 
@@ -16,6 +16,105 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.2.3 — 2026-12-03
+- Bluetooth connecting no longer freezes the app or stops a Bluetooth mouse: the app first listens (passively) for the tester and only connects when it is found, every connection step has a time limit, and the stored Bluetooth service list is used instead of asking the tester each time.
+- Search nearby stops after 10 s, and automatic reconnects wait longer between attempts.
+
+### Control firmware 1.0.69 and daughter firmware 1.0.5 — 2026-12-03
+- LED force lights are steadier: the colour follows a smoothed force (about 0.25 s), forces below 80 g show the zero colour, and the colour only changes when the force moves by 30 g or more. The lightly loaded cells around the centre no longer jump between colours.
+- Daughter boards ignore a single bad reading: each load cell reports the median of its last three readings, so one spike from a load cell no longer reaches the app, the tests or the LEDs. Recorded full-rate data stays unfiltered.
+- The control board includes daughter firmware 1.0.5 and updates the daughter boards automatically when the tester is idle.
+
+### Control firmware 1.0.68 — 2026-12-03
+- The load cells always read at 80 readings per second. Each daughter board is switched once (while no test runs) and keeps that setting. Tests no longer switch the rate at their start and end, which caused about a second of "no fresh reading" on whole boards, dark LEDs in the pressure zone and a dropout at the start of a continuous test.
+- LED force lights keep a load cell's last good force for 0.5 s, so a short gap does not blink.
+
+### App 1.2.2 — 2026-12-03
+- The Piano page no longer switches the load cell rate with control firmware 1.0.68 (they are always at 80/s).
+
+### Control firmware 1.0.67 — 2026-12-03
+- LED strip: each load cell lights its own LEDs, coloured by the force on it (zero colour → maximum colour). A load cell without a valid reading stays dark; the rest keep working.
+- The force lights are on as soon as the tester starts, and the LED settings from the app are kept on the tester.
+
+### App 1.2.1 — 2026-12-03
+- Statistics card: a progress bar shows while a test runs, while the recorded data is read and while the statistics are calculated.
+- The LED strip settings are applied every time the app connects.
+
+### Control firmware 1.0.66 and daughter firmware 1.0.4 — 2026-12-03
+- New continuous full test (default): the actuator moves at full speed until it touches the ski, then presses so the force rises at a constant 2 kgf/s, with the drive kept between 10 % and 20 %, up to the target.
+- Every reading is recorded: each daughter board keeps all readings of its 15 load cells (80 per second) in one-second blocks, and the control board collects them once a second together with every main load cell reading and passes them to the app.
+- All boards close their one-second block at the same moment, so the readings line up in time.
+- Overload and sensor checks keep running in real time during the test.
+- The control board includes daughter firmware 1.0.4 and updates the daughter boards automatically when the tester is idle.
+- New settings on Settings → Test procedure: full test movement (continuous / run-stop / hold), loading rate, drive range.
+
+### App 1.2.0 — 2026-12-03
+- Continuous full test: the app reads the recorded data during the test (USB or Bluetooth), keeps it with the result (streams folder beside the library) and takes the step snapshots from the full-rate data. The Log page reports the amount of data, the link speed and any block that was lost.
+
+### Control firmware 1.0.65 — 2026-12-03
+- Keeps the app's settings (bed geometry, off-zero highlight, auto zero, LED strip) so every PC connecting to the tester gets the same settings.
+- Keeps an event log of warnings and errors: each load cell that becomes invalid (with the cause: not calibrated, stale, ADC clipped) or valid again, a daughter board that stops replying, the main load cell, test faults and recovered dropouts.
+
+### App 1.1.9 — 2026-12-03
+- All settings are saved on the tester and read back every time the app connects (needs control firmware 1.0.65).
+- New Log page: warnings and errors from the app and the tester, with a filter for load cells; kept between app starts.
+- Test page: the load distribution is drawn as bars from load cell 120 (tip, left) to load cell 1 (tail, right).
+- New installs assume the ski tip at load cell 120 (Settings → Bed geometry).
+
+### Control firmware 1.0.64 — 2026-12-03
+- All daughter boards are read at the same moment: one broadcast request, all 120 load cells sampled within about 1–2 ms, a full read in about 15–20 ms instead of about 60 ms.
+- New run/stop full test (default): the load cells switch to 80 readings/s, the actuator runs 10 ms and stops at least 40 ms, and the main load cell and all 120 cells are measured while it is still. A reading is recorded each time the force passes the next step. From 50 kgf each run is at 10 % drive.
+- New settings on Settings → Test procedure: full test movement, run time, stop time, slow drive from, slow drive.
+
+### App 1.1.8 — 2026-12-03
+- Settings → Test procedure: run/stop full test settings (needs control firmware 1.0.64).
+
+### Control firmware 1.0.63 — 2026-12-03
+- The actuator no longer releases after a test: the test ends at its last step with the ski still loaded and the actuator braked. Press Release load (or Up) to lift it.
+- After a fault the actuator also stays where it stopped (the 1.0.62 automatic unload is now off by default).
+- New setting on Settings → Test procedure: after the test — stay at the test load (default) or release.
+
+### App 1.1.7 — 2026-12-03
+- Settings → Test procedure: after the test (needs control firmware 1.0.63). The test log reminds you to press Release load.
+
+### Control firmware 1.0.62 — 2026-12-03
+- After a fault during a test (sensor, overload, timeout, lost PC link) the actuator now moves up and unloads the ski, instead of stopping where it was and leaving the ski pressed. The fault is still shown. E-stop never moves the actuator; STOP cancels the unloading.
+- New setting on Settings → Test procedure: after a fault — move up (default) or stay.
+
+### App 1.1.6 — 2026-12-03
+- Settings → Test procedure: after a fault (needs control firmware 1.0.62). The test log says when the actuator is unloading after a fault.
+
+### Control firmware 1.0.61 — 2026-12-03
+- A test no longer stops at the first invalid sensor reading. The actuator stops and the test waits up to 2 s for valid readings (a daughter board missing replies or reporting a bad cell, or the main load cell going stale), then continues after a short settle pause. Only if they don't come back does it stop with a sensor fault. Overload still stops at once.
+- A daughter board that stops replying is reported as a communication dropout instead of "invalid readings".
+- New setting on Settings → Test procedure: sensor dropout recovery (2 s, 0 = off).
+
+### App 1.1.5 — 2026-12-03
+- Settings → Test procedure: sensor dropout recovery time (needs control firmware 1.0.61).
+- The test log says how many sensor dropouts a test recovered from, and explains a board that stopped replying.
+
+### Control firmware 1.0.60 — 2026-12-03
+- Single test slows down gradually as the force approaches the target:
+  - Slowing starts 20 % of the target before the fine zone (14 kgf for a 70 kgf test) instead of only the last 2 kgf.
+  - The drive is lowered by at most 50 % per second, so going from the full-speed approach to pressing is smooth, not a jump.
+  - Short tests still slow down in time (no extra overshoot).
+- New settings on Settings → Actuator: slow-down range (% of target) and slow-down rate (% per second).
+
+### App 1.1.4 — 2026-12-03
+- Settings → Actuator: slow-down range (% of target) and slow-down rate for the single test (needs control firmware 1.0.60).
+
+### Control firmware 1.0.59 — 2026-12-03
+- Single test no longer oscillates when it approaches the target force:
+  - The drive slows down to the minimum drive before it reaches the last 2 kgf.
+  - In the last 2 kgf the actuator moves in short pulses at the minimum drive and stops for 0.5 s after each, so the main load cell settles before the force is judged again.
+  - Each pulse is adapted to cover about half of the remaining force, so it neither creeps nor overshoots. If a pulse does not move the ski, the next one is longer and slightly stronger (stall boost).
+- Stepped tests are unchanged.
+- New settings on Settings → Actuator: fine approach range (2 kgf, 0 = off), pulse (150 ms), settle wait (500 ms).
+
+### App 1.1.3 — 2026-12-03
+- Settings → Actuator: fine approach range, pulse and settle wait for the single test (needs control firmware 1.0.59).
+- Fix: Settings → Test procedure fields were greyed out (with a wrong "install 1.0.49" note) on control firmware 1.0.55 and later.
 
 ### Control firmware 1.0.58 — 2026-12-03
 - Fast and stable main load cell reading:

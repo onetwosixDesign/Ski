@@ -1,19 +1,19 @@
 {
   "app": {
-    "version": "1.1.2",
+    "version": "1.2.3",
     "file": "SkiTester.exe",
-    "notes": "Main load cell: spike filter, smoothing and follow threshold, settled band, and a noise readout on the Calibration page (needs control firmware 1.0.58). Device page: update board firmware straight from GitHub."
+    "notes": "Bluetooth connecting no longer freezes the app or disturbs a Bluetooth mouse (looks for the tester first, time limits on every step). Works with control 1.0.68 and later."
   },
   "control": {
-    "version": "1.0.58",
+    "version": "1.0.69",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Fast and stable main force: spike filter (median of 3) for the actuator control, adaptive smoothing for display and recorded steps, steps averaged over the hold time, main settled check, noise readout."
+    "notes": "Steadier LED force lights (smoothed force, 80 g dead band, 30 g step). Load cells always at 80/s. Continuous full test; bundles daughter 1.0.5."
   },
   "daughter": {
-    "version": "1.0.3",
+    "version": "1.0.5",
     "bin": "firmware/ski-daughter.bin",
     "manifest": "firmware/ski-daughter.manifest.json",
-    "notes": "Calibration restore (CAL_SET) for replacement boards."
+    "notes": "Each load cell reports the median of its last three readings, so a single spike is ignored. Records every reading (80/s) for the continuous full test."
   }
 }
