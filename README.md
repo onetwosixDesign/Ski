@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.2.3** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.69** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.2.4** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.71** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,13 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.2.4 and control firmware 1.0.71 — 2026-12-03
+- Test page: moving the slider under the load distribution diagram shows the same step on the LED strip, in the force-light colours (needs control firmware 1.0.71). The strip returns to the live force lights when you leave the Test page or start a test.
+- Test page: **Export CSV** saves the recorded data of the shown result. A continuous full test gives every reading: one row per main load cell reading (80/s) with each load cell's nearest reading in grams and in raw counts. Other results give one row per step.
+
+### Control firmware 1.0.70 — 2026-12-03
+- No more false "daughter board stopped replying / replies again" warnings right after the tester starts or the boards are switched on: the boards take a few seconds to start one after another, and a board is only reported when it has not answered for 10 s.
 
 ### App 1.2.3 — 2026-12-03
 - Bluetooth connecting no longer freezes the app or stops a Bluetooth mouse: the app first listens (passively) for the tester and only connects when it is found, every connection step has a time limit, and the stored Bluetooth service list is used instead of asking the tester each time.
