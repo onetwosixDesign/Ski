@@ -1,8 +1,8 @@
 {
   "app": {
-    "version": "1.1.0",
-    "file": "app/SkiTester-1.1.0.exe",
-    "notes": "Settings page for every tunable parameter; Settings > Updates checks this repository; app revision shown top right; touch-friendly sizes and big STOP button; Calibration auto zero; full test runs to the body weight."
+    "version": "1.1.1",
+    "file": "SkiTester-1.1.1.exe",
+    "notes": "Device page: update the control and daughter board firmware straight from GitHub (no file to choose)."
   },
   "control": {
     "version": "1.0.57",

@@ -4,18 +4,21 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.1.0** | [app/SkiTester-1.1.0.exe](app/SkiTester-1.1.0.exe) |
+| App (Windows) | **1.1.1** | [SkiTester-1.1.1.exe](SkiTester-1.1.1.exe) |
 | Control board firmware | **1.0.57** | [firmware/control/](firmware/control/) |
 | Daughter board firmware | **1.0.3** | [firmware/daughter/](firmware/daughter/) |
 
 ## Install and update
 
-- **App:** download `SkiTester-<version>.exe` from `app/` and run it. Needs the .NET 8 Runtime (x64) and the Windows App Runtime 1.8. Results and settings are kept between versions.
+- **App:** download the newest `SkiTester-<version>.exe` from the top folder of this repository and run it. Needs the .NET 8 Runtime (x64) and the Windows App Runtime 1.8. Results and settings are kept between versions.
 - **Updates:** in the app, open **Settings → Updates → Check for updates**. The app reads [`updates.json`](updates.json) in this repository and offers a newer app, control firmware or daughter firmware, then downloads and installs it.
-- **Firmware by hand:** Device → Firmware update, choose the `.bin` (keep its `.manifest.json` beside it). `ski-control-<version>-full.hex` is a full flash image for first installation over USB.
-- The app, the control firmware and the daughter firmware each have their own revision. Older files stay in their folders; `updates.json` points at the latest.
+- **Firmware:** Device → Firmware update → *Control board from GitHub* / *Daughter boards from GitHub* installs the latest from this repository. To install a file by hand, choose the `.bin` (keep its `.manifest.json` beside it). `ski-control-<version>-full.hex` is a full flash image for first installation over USB.
+- The app, the control firmware and the daughter firmware each have their own revision. Older files stay in the repository; `updates.json` points at the latest. App files are in the top folder (the `app/` folder holds 1.1.0 only).
 
 ## Change log
+
+### App 1.1.1 — 2026-12-03
+- Device → Firmware update: **Control board from GitHub** and **Daughter boards from GitHub** download the latest firmware listed in `updates.json` and install it, without choosing a local file.
 
 ### App 1.1.0 — 2026-12-03
 - Settings page with every tunable parameter: actuator, test procedure, main load cell, load cells, auto zero, bed geometry, LED strip.
