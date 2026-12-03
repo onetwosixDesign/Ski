@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.1.1",
-    "file": "SkiTester-1.1.1.exe",
-    "notes": "Device page: update the control and daughter board firmware straight from GitHub (no file to choose)."
+    "version": "1.1.2",
+    "file": "SkiTester-1.1.2.exe",
+    "notes": "Main load cell: spike filter, smoothing and follow threshold, settled band, and a noise readout on the Calibration page (needs control firmware 1.0.58). Device page: update board firmware straight from GitHub."
   },
   "control": {
-    "version": "1.0.57",
-    "bin": "firmware/control/ski-control-1.0.57.bin",
-    "manifest": "firmware/control/ski-control-1.0.57.manifest.json",
-    "notes": "Tunable test procedure, TMI8140 brake mode and stall boost, fault causes, approach/release speeds, main load cell rate/averaging/auto tare, per-cell auto tare (auto tare off by default)."
+    "version": "1.0.58",
+    "bin": "firmware/control/ski-control-1.0.58.bin",
+    "manifest": "firmware/control/ski-control-1.0.58.manifest.json",
+    "notes": "Fast and stable main force: spike filter (median of 3) for the actuator control, adaptive smoothing for display and recorded steps, steps averaged over the hold time, main settled check, noise readout."
   },
   "daughter": {
     "version": "1.0.3",

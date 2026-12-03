@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.1.1** | [SkiTester-1.1.1.exe](SkiTester-1.1.1.exe) |
-| Control board firmware | **1.0.57** | [firmware/control/](firmware/control/) |
+| App (Windows) | **1.1.2** | [SkiTester-1.1.2.exe](SkiTester-1.1.2.exe) |
+| Control board firmware | **1.0.58** | [firmware/control/](firmware/control/) |
 | Daughter board firmware | **1.0.3** | [firmware/daughter/](firmware/daughter/) |
 
 ## Install and update
@@ -16,6 +16,19 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - The app, the control firmware and the daughter firmware each have their own revision. Older files stay in the repository; `updates.json` points at the latest. App files are in the top folder (the `app/` folder holds 1.1.0 only).
 
 ## Change log
+
+### Control firmware 1.0.58 — 2026-12-03
+- Fast and stable main load cell reading:
+  - Spike filter: the middle of the last 3 readings, removing single spikes with almost no delay. The actuator control uses this fast reading.
+  - Smooth reading for the display and the recorded steps; it follows at once when the force really changes (more than the follow threshold).
+  - Each recorded step is the average of the force and of every load cell over its hold time.
+  - A step is recorded only when the main force has also settled (within the settled band for 0.32 s).
+  - Noise readout of the last 2 s (std, peak-to-peak, drift).
+- New settings on Settings → Main load cell: spike filter (on), smoothing (200 ms), follow above (30 g), settled band (50 g).
+
+### App 1.1.2 — 2026-12-03
+- Settings → Main load cell: spike filter, smoothing, follow threshold and settled band.
+- Calibration → Main load cell shows the noise of the last 2 s, to choose these settings from measurements.
 
 ### App 1.1.1 — 2026-12-03
 - Device → Firmware update: **Control board from GitHub** and **Daughter boards from GitHub** download the latest firmware listed in `updates.json` and install it, without choosing a local file.
