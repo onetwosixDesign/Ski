@@ -4,16 +4,16 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.1.2** | [SkiTester-1.1.2.exe](SkiTester-1.1.2.exe) |
-| Control board firmware | **1.0.58** | [firmware/control/](firmware/control/) |
-| Daughter board firmware | **1.0.3** | [firmware/daughter/](firmware/daughter/) |
+| App (Windows) | **1.1.2** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.58** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| Daughter board firmware | **1.0.3** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
 
-- **App:** download the newest `SkiTester-<version>.exe` from the top folder of this repository and run it. Needs the .NET 8 Runtime (x64) and the Windows App Runtime 1.8. Results and settings are kept between versions.
+- **App:** download [`SkiTester.exe`](SkiTester.exe) and run it. Needs the .NET 8 Runtime (x64) and the Windows App Runtime 1.8. Results and settings are kept between versions.
 - **Updates:** in the app, open **Settings → Updates → Check for updates**. The app reads [`updates.json`](updates.json) in this repository and offers a newer app, control firmware or daughter firmware, then downloads and installs it.
-- **Firmware:** Device → Firmware update → *Control board from GitHub* / *Daughter boards from GitHub* installs the latest from this repository. To install a file by hand, choose the `.bin` (keep its `.manifest.json` beside it). `ski-control-<version>-full.hex` is a full flash image for first installation over USB.
-- The app, the control firmware and the daughter firmware each have their own revision. Older files stay in the repository; `updates.json` points at the latest. App files are in the top folder (the `app/` folder holds 1.1.0 only).
+- **Firmware:** Device → Firmware update → *Control board from GitHub* / *Daughter boards from GitHub* installs the latest from this repository. To install a file by hand, choose the `.bin` (keep its `.manifest.json` beside it). `firmware/ski-control-full.hex` is a full flash image for first installation over USB.
+- File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
 

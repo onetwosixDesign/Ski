@@ -1,19 +1,19 @@
 {
   "app": {
     "version": "1.1.2",
-    "file": "SkiTester-1.1.2.exe",
+    "file": "SkiTester.exe",
     "notes": "Main load cell: spike filter, smoothing and follow threshold, settled band, and a noise readout on the Calibration page (needs control firmware 1.0.58). Device page: update board firmware straight from GitHub."
   },
   "control": {
     "version": "1.0.58",
-    "bin": "firmware/control/ski-control-1.0.58.bin",
-    "manifest": "firmware/control/ski-control-1.0.58.manifest.json",
+    "bin": "firmware/ski-control.bin",
+    "manifest": "firmware/ski-control.manifest.json",
     "notes": "Fast and stable main force: spike filter (median of 3) for the actuator control, adaptive smoothing for display and recorded steps, steps averaged over the hold time, main settled check, noise readout."
   },
   "daughter": {
     "version": "1.0.3",
-    "bin": "firmware/daughter/ski-daughter-1.0.3.bin",
-    "manifest": "firmware/daughter/ski-daughter-1.0.3.manifest.json",
+    "bin": "firmware/ski-daughter.bin",
+    "manifest": "firmware/ski-daughter.manifest.json",
     "notes": "Calibration restore (CAL_SET) for replacement boards."
   }
 }
