@@ -1,0 +1,19 @@
+{
+  "app": {
+    "version": "1.1.0",
+    "file": "app/SkiTester-1.1.0.exe",
+    "notes": "Settings page for every tunable parameter; Settings > Updates checks this repository; app revision shown top right; touch-friendly sizes and big STOP button; Calibration auto zero; full test runs to the body weight."
+  },
+  "control": {
+    "version": "1.0.57",
+    "bin": "firmware/control/ski-control-1.0.57.bin",
+    "manifest": "firmware/control/ski-control-1.0.57.manifest.json",
+    "notes": "Tunable test procedure, TMI8140 brake mode and stall boost, fault causes, approach/release speeds, main load cell rate/averaging/auto tare, per-cell auto tare (auto tare off by default)."
+  },
+  "daughter": {
+    "version": "1.0.3",
+    "bin": "firmware/daughter/ski-daughter-1.0.3.bin",
+    "manifest": "firmware/daughter/ski-daughter-1.0.3.manifest.json",
+    "notes": "Calibration restore (CAL_SET) for replacement boards."
+  }
+}
