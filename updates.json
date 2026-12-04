@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.2.5",
+    "version": "1.2.6",
     "file": "SkiTester.exe",
-    "notes": "Force limit up to 120 kgf. Piano: keyboard 1 = load cells 120-72, keyboard 2 = 49-1 (C2-C6), note names on every key, clicked keys light the LEDs (control 1.0.72)."
+    "notes": "Bluetooth: fixes 'no reply to command 0x40' after pairing a new PC. Force limit up to 120 kgf, new piano layout."
   },
   "control": {
-    "version": "1.0.73",
+    "version": "1.0.74",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Pairing a second PC works (re-pairing accepted, oldest pairing replaced when full, 8 PCs remembered). Force limit up to 120 kgf, piano layout 120-72 / 49-1. Bundles daughter 1.0.5."
+    "notes": "Bluetooth: a newly paired PC gets replies (no more 'no reply to command 0x40'); pairing a second PC works. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",
