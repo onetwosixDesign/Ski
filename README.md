@@ -5,7 +5,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 | Part | Latest | File |
 |---|---|---|
 | App (Windows) | **1.2.5** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.72** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| Control board firmware | **1.0.73** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,9 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### Control firmware 1.0.73 — 2026-12-04
+- Bluetooth pairing with another PC works: a PC that removed the tester and pairs again replaces its old pairing (before, it was refused and never connected), and when the pairing memory is full the oldest pairing makes room. Up to 8 PCs are remembered (was 3).
 
 ### App 1.2.5 and control firmware 1.0.72 — 2026-12-04
 - Force limit up to 120 kgf (was 100), and stepped tests up to 120 steps. Set it on Settings → Test procedure → Force limit. Control firmware before 1.0.72 keeps a 100 kgf maximum.
