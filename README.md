@@ -5,7 +5,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 | Part | Latest | File |
 |---|---|---|
 | App (Windows) | **1.3.0** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.78** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| Control board firmware | **1.0.80** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### Control firmware 1.0.80 (and bridge 1.0.79) — 2026-12-04
+- Fix: installing the larger Wi-Fi firmware (1.0.77 and later, about 1.3 MB) failed at "Verifying uploaded firmware". The tester checks the uploaded file in one go; for a file this size the check took over 2 s and the watchdog restarted the tester. From 1.0.79 the check pauses briefly while it runs.
+- **If your tester runs 1.0.76 or older** (or the update fails at "Verifying uploaded firmware"), install the bridge first: Device → Firmware update → choose a file → [`firmware/ski-control-bridge.bin`](firmware/ski-control-bridge.bin) (download it together with `ski-control-bridge.manifest.json` into the same folder). The bridge (1.0.79) has everything except Wi-Fi and is small enough for the old check. Then install 1.0.80 as usual (*Control board from GitHub*).
+- Includes everything in 1.0.78 (E-stop release, Wi-Fi).
 
 ### App 1.3.0 and control firmware 1.0.78 — 2026-12-04
 - New **Settings → Data handling**:
