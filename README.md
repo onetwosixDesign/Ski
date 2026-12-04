@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.2.4** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.71** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.2.5** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.72** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.2.5 and control firmware 1.0.72 — 2026-12-04
+- Force limit up to 120 kgf (was 100), and stepped tests up to 120 steps. Set it on Settings → Test procedure → Force limit. Control firmware before 1.0.72 keeps a 100 kgf maximum.
+- Piano page: keyboard 1 is load cells 120 → 72 and keyboard 2 is load cells 49 → 1, each C2 to C6 from left to right. Every key shows its note name.
+- Piano page: clicking a key plays the note and lights that key's LEDs in its note colour (control firmware 1.0.72).
 
 ### App 1.2.4 and control firmware 1.0.71 — 2026-12-03
 - Test page: moving the slider under the load distribution diagram shows the same step on the LED strip, in the force-light colours (needs control firmware 1.0.71). The strip returns to the live force lights when you leave the Test page or start a test.

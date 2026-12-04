@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.2.4",
+    "version": "1.2.5",
     "file": "SkiTester.exe",
-    "notes": "LED strip follows the Test page slider (control 1.0.71). Export CSV of the recorded data. Bluetooth connecting no longer freezes the app or disturbs a Bluetooth mouse."
+    "notes": "Force limit up to 120 kgf. Piano: keyboard 1 = load cells 120-72, keyboard 2 = 49-1 (C2-C6), note names on every key, clicked keys light the LEDs (control 1.0.72)."
   },
   "control": {
-    "version": "1.0.71",
+    "version": "1.0.72",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "LED strip can show a recorded step from the app (Test page slider). No false 'board stopped replying' warnings at start-up. Steadier LED force lights. Bundles daughter 1.0.5."
+    "notes": "Force limit up to 120 kgf (120 steps). New piano layout (120-72, 49-1) and clicked-key lights. LED strip follows the Test page slider. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",
