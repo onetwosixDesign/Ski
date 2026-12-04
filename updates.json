@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.2.6",
+    "version": "1.2.7",
     "file": "SkiTester.exe",
-    "notes": "Bluetooth: fixes 'no reply to command 0x40' after pairing a new PC. Force limit up to 120 kgf, new piano layout."
+    "notes": "Bluetooth: fewer 'no reply to command 0x40' warnings (quiet retry, 3 s status timeout). Force limit up to 120 kgf, new piano layout."
   },
   "control": {
-    "version": "1.0.74",
+    "version": "1.0.75",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Bluetooth: a newly paired PC gets replies (no more 'no reply to command 0x40'); pairing a second PC works. Bundles daughter 1.0.5."
+    "notes": "Bluetooth replies are sent in full (no more lost status replies on some PCs); pairing a second PC works. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",

@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.2.6** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.74** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.2.7** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.75** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,9 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.2.7 and control firmware 1.0.75 — 2026-12-04
+- Bluetooth: no more repeated "no reply to command 0x40" on some PCs. The tester always sends a reply in full, waiting briefly when its Bluetooth buffers are full instead of dropping the rest, and has twice the buffers. The app allows 3 s for a status reply, retries one missed reply quietly, and logs the Bluetooth packet size (ATT MTU) on connect.
 
 ### App 1.2.6 and control firmware 1.0.74 — 2026-12-04
 - Fix: a newly paired PC connected but got no answer ("Waiting for the controller status reply… no reply to command 0x40"). The tester now answers every connected PC with an encrypted link, and the app renews its Bluetooth subscription on each connect (this also helps with older control firmware).
