@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.2.7",
+    "version": "1.2.9",
     "file": "SkiTester.exe",
-    "notes": "Bluetooth: fewer 'no reply to command 0x40' warnings (quiet retry, 3 s status timeout). Force limit up to 120 kgf, new piano layout."
+    "notes": "Wi-Fi connection (set up the network over USB on the Device page, needs control 1.0.77). Faster on older Bluetooth adapters."
   },
   "control": {
-    "version": "1.0.75",
+    "version": "1.0.77",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Bluetooth replies are sent in full (no more lost status replies on some PCs); pairing a second PC works. Bundles daughter 1.0.5."
+    "notes": "Wi-Fi connection to the app (network set over USB). Better with older Bluetooth adapters, complete Bluetooth replies. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",

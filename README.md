@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.2.7** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.75** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.2.9** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.77** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,17 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.2.9 and control firmware 1.0.77 — 2026-12-04
+- New: Wi-Fi connection. Connect the tester by USB, then on the Device page under **Wi-Fi network** enter the network name and password and press **Save to tester** (this works over USB only). Any PC on the same Wi-Fi can then choose **Wi-Fi** under Connection, press **Search** and connect. One PC at a time; a new connection replaces the old one. The tester needs a 2.4 GHz network.
+- The app remembers the last link: if it was Wi-Fi, it connects to the same tester address at start-up.
+- The control firmware is larger with Wi-Fi (about 1.3 MB), so a firmware update over Bluetooth takes longer.
+
+### App 1.2.8 and control firmware 1.0.76 — 2026-12-04
+- Faster on older Bluetooth adapters (for example the Marvell AVASTAR in Surface laptops):
+  - The tester offers a wider range of connection timing (7.5–30 ms), so older adapters can accept a fast setting instead of falling back to a slow default.
+  - The tester remembers each daughter board's identity, and the app reads all eight in one exchange instead of one request per board.
+  - On a slow link (status reply over 0.4 s) the app reads the tester once a second instead of every 0.4 s, so the link is not kept full. The Log page notes when this switches.
 
 ### App 1.2.7 and control firmware 1.0.75 — 2026-12-04
 - Bluetooth: no more repeated "no reply to command 0x40" on some PCs. The tester always sends a reply in full, waiting briefly when its Bluetooth buffers are full instead of dropping the rest, and has twice the buffers. The app allows 3 s for a status reply, retries one missed reply quietly, and logs the Bluetooth packet size (ATT MTU) on connect.
