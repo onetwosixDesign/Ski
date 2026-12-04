@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.2.9** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.77** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.0** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.78** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,18 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.0 and control firmware 1.0.78 — 2026-12-04
+- New **Settings → Data handling**:
+  - Smoothing: a load cell reading above 0.1 kgf (adjustable) shows the average of itself and the two load cells next to it.
+  - A load cell disabled on the Calibration page shows the average of the nearest working load cells on each side.
+  - Applies to the load distribution, statistics, comparisons and the LED strip review. Recorded data and CSV exports stay as measured.
+- Test page: the ski ID can be typed (up to 32 letters or digits). An existing ID opens that ski; a new one creates a ski with that ID. Empty gives the next automatic ID.
+- Test page: the body weight and single kgf boxes line up at the bottom with the buttons. The sum of all load cells is no longer shown (here or on the Compare page).
+- Compare page: a slider steps through every applied force both results recorded.
+- Calibration page: the board selectors always show the board number; Disable/Enable for the selected sensor is now beside Zero, Span, Save and Discard.
+- Top bar: Full screen is an icon (F11 still works).
+- Control firmware 1.0.78: releasing (resetting) the E-stop releases the load — if the ski may be loaded, the actuator moves up for the retract time.
 
 ### App 1.2.9 and control firmware 1.0.77 — 2026-12-04
 - New: Wi-Fi connection. Connect the tester by USB, then on the Device page under **Wi-Fi network** enter the network name and password and press **Save to tester** (this works over USB only). Any PC on the same Wi-Fi can then choose **Wi-Fi** under Connection, press **Search** and connect. One PC at a time; a new connection replaces the old one. The tester needs a 2.4 GHz network.

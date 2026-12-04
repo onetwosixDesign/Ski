@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.2.9",
+    "version": "1.3.0",
     "file": "SkiTester.exe",
-    "notes": "Wi-Fi connection (set up the network over USB on the Device page, needs control 1.0.77). Faster on older Bluetooth adapters."
+    "notes": "Data handling (smoothing, disabled load cells filled), typed ski IDs, Compare slider, calibration page and top bar tidy-up, no load cell sum."
   },
   "control": {
-    "version": "1.0.77",
+    "version": "1.0.78",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Wi-Fi connection to the app (network set over USB). Better with older Bluetooth adapters, complete Bluetooth replies. Bundles daughter 1.0.5."
+    "notes": "Resetting the E-stop releases the load. Wi-Fi connection (network set over USB). Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",
