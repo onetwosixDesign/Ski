@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.3** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.84** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.4** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.85** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,10 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.4 and control firmware 1.0.85 — 2026-12-07
+- Wi-Fi: a fourth compatibility mode (802.11b/g only, no PMF or fast roaming) for access points that drop newer devices. The tester retries quickly until it has tried every mode, then slows down.
+- The Wi-Fi card on the Device page shows the tester's MAC address (for a network allow list), the access point and channel of the last attempt, how long the tester stayed joined before it was dropped, and how many tries failed. When every mode has failed it says so: the cause is then a router setting, not the password.
 
 ### App 1.3.3 and control firmware 1.0.84 — 2026-12-07
 - LED strip: at the end of a test the strip keeps the picture of the compressed area still until the next action (new test, Release load, Up/Down, STOP). Before, LEDs on lightly loaded or noisy load cells flashed while the ski stayed loaded. During a test a load cell that misses readings keeps its colour for up to 1.5 s (was 0.5 s).

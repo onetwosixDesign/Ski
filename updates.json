@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.3.3",
+    "version": "1.3.4",
     "file": "SkiTester.exe",
-    "notes": "Wi-Fi card explains when the router lets the tester in and then disconnects it (code 36 and similar) (control 1.0.83)."
+    "notes": "Wi-Fi card shows the tester MAC address and how far the last attempt got (for office IT); waits up to 2 minutes while the tester tries all modes (control 1.0.85)."
   },
   "control": {
-    "version": "1.0.84",
+    "version": "1.0.85",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "LED strip holds the picture of the end of a test still (no flashing) until the next action. Wi-Fi: compatibility modes also tried when the access point drops the tester (code 36). Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
+    "notes": "Wi-Fi: fourth compatibility mode (802.11b/g only), quick retries until every mode was tried, diagnostics (MAC, access point, how far the attempt got). Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",
