@@ -4,7 +4,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.13** | [SkiTester.exe](SkiTester.exe) |
+| App (Windows) | **1.3.14** | [SkiTester.exe](SkiTester.exe) |
 | Control board firmware | **1.0.95** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
@@ -16,6 +16,9 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.14 — 2026-12-07
+- Fix: during a test over Wi-Fi (or slow Bluetooth) the live load distribution showed red blocks of 15 load cells ("no valid reading"). The app read one daughter board per poll, so each board was refreshed only every 8 polls; on a slow link (one poll a second) that took longer than the 5 s after which a reading counts as stale. The app now reads all boards in one round trip each poll. Saved test results were not affected (the tester records them itself).
 
 ### Control firmware 1.0.95 — 2026-12-07
 - LED strip: the LEDs at the edges of the pressure area no longer flicker during tests.

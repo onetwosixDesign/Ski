@@ -1,8 +1,8 @@
 {
   "app": {
-    "version": "1.3.13",
+    "version": "1.3.14",
     "file": "SkiTester.exe",
-    "notes": "Fix: the tester-app speed test over USB failed (\"no reply to command 0x67\"): 8 commands in flight over USB. Clearer upload timeout message."
+    "notes": "Fix: red \"no valid reading\" blocks in the live load distribution during tests over Wi-Fi or slow Bluetooth. All daughter boards are read in one round trip each poll."
   },
   "control": {
     "version": "1.0.95",
