@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.1** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.81** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.2** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.82** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.2 and control firmware 1.0.82 — 2026-12-07
+- Wi-Fi works with more office networks. When an access point refuses the tester twice, it tries compatibility modes in turn: Wi-Fi 4 only (some office access points refuse Wi-Fi 6 devices), then Wi-Fi 4 without protected management frames and fast roaming (older WPA2 access points). The mode that works is kept.
+- Fast roaming, radio measurement and BSS transition (802.11r/k/v) are supported, as used by many office Wi-Fi systems.
+- The Wi-Fi card shows the reason code and the compatibility mode in use, and waits up to a minute while the tester tries the modes.
 
 ### App 1.3.1 and control firmware 1.0.81 — 2026-12-07
 - Wi-Fi set-up: **Scan** on the Device page (Wi-Fi network card) lists the networks the tester itself can see, with signal strength and security; pick yours to fill in the name. A network that is not listed is out of reach (5 GHz only, or too far).
