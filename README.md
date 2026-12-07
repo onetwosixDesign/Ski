@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.6** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.86** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.7** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.87** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,12 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.7 and control firmware 1.0.87 — 2026-12-07
+- **Wi-Fi speed test** (Device page → Wi-Fi speed test, needs control 1.0.87):
+  - *Tester ↔ app*: round-trip time and throughput in both directions over the link in use (connect over Wi-Fi to test Wi-Fi).
+  - *Tester → internet*: the tester downloads a test file (plain http) over its own Wi-Fi for up to 10 s and reports the speed, name lookup and connection time — or why it has no internet access.
+- **Faster firmware updates over Wi-Fi:** the app compresses the firmware and streams it with 24 blocks in flight instead of sending 128 bytes and waiting for each reply (about 3 KB/s before). Works with any control firmware that has Wi-Fi (1.0.77+); only the app needs updating.
 
 ### App 1.3.6 and control firmware 1.0.86 — 2026-12-07
 - Wi-Fi: the compatibility modes (Wi-Fi 4, no PMF, 802.11b/g) are removed. They made joining slow and could leave the tester on a slow link. The tester always uses the normal mode and retries after 1, 2 and 4 s, then every 8 s.
