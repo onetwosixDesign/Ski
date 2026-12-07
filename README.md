@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.7** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.87** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.8** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.88** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.8 and control firmware 1.0.88 — 2026-12-07
+- Faster Wi-Fi. The tester's TCP window was 5.7 KB, which limits a connection to about 50 KB/s at a typical Wi-Fi round trip; it is now 23 KB, with more Wi-Fi buffers and a larger block-ack window. If the tester lacks memory for the larger buffers it starts Wi-Fi with the old sizes.
+- Bluetooth advertises every 100–150 ms instead of 30–60 ms: the ESP32-C6 has one radio for both, so Wi-Fi gets more air time. The tester is still found within a second.
+- The tester queues 64 commands (was 32); the app keeps 48 firmware blocks in flight over Wi-Fi, and the speed test uses the same sliding window. The speed test also shows the signal strength and the tester's free memory.
 
 ### App 1.3.7 and control firmware 1.0.87 — 2026-12-07
 - **Wi-Fi speed test** (Device page → Wi-Fi speed test, needs control 1.0.87):
