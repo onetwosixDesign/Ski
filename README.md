@@ -5,7 +5,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 | Part | Latest | File |
 |---|---|---|
 | App (Windows) | **1.3.13** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.93** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| Control board firmware | **1.0.94** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,13 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### Control firmware 1.0.94 — 2026-12-07
+- LED strip during tests: LEDs no longer flash now and then.
+  - The 360 LEDs are sent by the RMT peripheral, whose small memory is refilled by an interrupt while sending. Wi-Fi and Bluetooth interrupts could delay the refill, and the strip then received garbage for one frame. The strip now has twice the RMT memory and the highest interrupt priority.
+  - A frame is sent only when it changed (and once a second anyway), so there are far fewer chances for a disturbed frame.
+  - Load cells at the edge of the pressure area no longer flip between the zero colour and lit: a cell lights from 100 g and goes dark again below 60 g (was a single 80 g limit).
+- App unchanged (1.3.13).
 
 ### App 1.3.13 and control firmware 1.0.93 — 2026-12-07
 - **Wi-Fi firmware updates:** with Wi-Fi running the tester had only about 30 KB of memory free (lowest 28 KB), too little for the network buffers and for unpacking a compressed update, so uploads stalled ("Uploading firmware at byte 18,048 failed"). 1.0.93 frees its 96 KB continuous-test buffer while a firmware upload runs and takes it back afterwards.
