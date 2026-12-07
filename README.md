@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.10** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.90** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.11** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.91** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.11 and control firmware 1.0.91 — 2026-12-07
+- **Fix:** a firmware update over Wi-Fi stopped at "Opening firmware upload failed. Command 0x49 rejected (status 3)". The control firmware accepted compressed uploads only over Bluetooth, and the app (1.3.7 and later) sent them compressed over Wi-Fi too.
+  - Control 1.0.91 accepts compressed uploads over Wi-Fi, and refuses cleanly if it lacks the memory to unpack one.
+  - App 1.3.11 sends testers on older firmware the plain image over Wi-Fi, and falls back to the plain image whenever a compressed upload is refused.
 
 ### App 1.3.10 and control firmware 1.0.90 — 2026-12-07
 - **Fix:** firmware updates over Wi-Fi failed. The app streams the firmware over Wi-Fi without pauses, so the tester's command task never waited, the idle task never ran and the 2-second watchdog restarted the tester in the middle of the upload. Control 1.0.90 gives way briefly at least every 0.1 s.
