@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.5** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.85** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.6** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.86** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,10 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.6 and control firmware 1.0.86 — 2026-12-07
+- Wi-Fi: the compatibility modes (Wi-Fi 4, no PMF, 802.11b/g) are removed. They made joining slow and could leave the tester on a slow link. The tester always uses the normal mode and retries after 1, 2 and 4 s, then every 8 s.
+- Firmware updates work over USB, Bluetooth and Wi-Fi (Wi-Fi is the fastest wireless option).
 
 ### App 1.3.5 — 2026-12-07
 - While connected by USB, the app reads the tester's Wi-Fi state every 3 seconds and shows it in the header (e.g. "Wi-Fi 192.168.1.20") and on the Device page (network, state, IP address, signal); the Wi-Fi network card stays current. The address is remembered for connecting over Wi-Fi.
