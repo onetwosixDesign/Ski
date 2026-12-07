@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.12** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.92** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.13** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.93** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,12 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.13 and control firmware 1.0.93 — 2026-12-07
+- **Wi-Fi firmware updates:** with Wi-Fi running the tester had only about 30 KB of memory free (lowest 28 KB), too little for the network buffers and for unpacking a compressed update, so uploads stalled ("Uploading firmware at byte 18,048 failed"). 1.0.93 frees its 96 KB continuous-test buffer while a firmware upload runs and takes it back afterwards.
+- An upload that receives no block for 10 s is cancelled, so the tester does not stay in maintenance after a dropped link (commands rejected with status 3, "speed test needs 1.0.87").
+- A full network send buffer no longer blocks the tester for a long time (1.0.89 could retry a reply for minutes).
+- App 1.3.13: the tester ↔ app speed test over USB keeps 8 commands in flight (24 overflowed the tester's 4 KB USB receive buffer: "no reply to command 0x67").
 
 ### App 1.3.12 and control firmware 1.0.92 — 2026-12-07
 - **Fix:** a firmware update over Wi-Fi stalled during the upload and ended with "An existing connection was forcibly closed by the remote host". The app no longer streams over Wi-Fi; it sends bursts of 24 blocks and waits for them, as over Bluetooth (still compressed with control 1.0.91+).
