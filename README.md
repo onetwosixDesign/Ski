@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.11** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.91** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.12** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.92** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.12 and control firmware 1.0.92 — 2026-12-07
+- **Fix:** a firmware update over Wi-Fi stalled during the upload and ended with "An existing connection was forcibly closed by the remote host". The app no longer streams over Wi-Fi; it sends bursts of 24 blocks and waits for them, as over Bluetooth (still compressed with control 1.0.91+).
+- Control 1.0.92: an upload interrupted by a dropped connection no longer blocks the next attempt ("0x49 rejected, status 3") until the tester is restarted.
+- Control 1.0.92 records why it restarted (power on, software, crash, watchdog, low supply voltage); the app shows it on the Log page.
 
 ### App 1.3.11 and control firmware 1.0.91 — 2026-12-07
 - **Fix:** a firmware update over Wi-Fi stopped at "Opening firmware upload failed. Command 0x49 rejected (status 3)". The control firmware accepted compressed uploads only over Bluetooth, and the app (1.3.7 and later) sent them compressed over Wi-Fi too.
