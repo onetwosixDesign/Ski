@@ -5,10 +5,10 @@
     "notes": "Fix: the tester-app speed test over USB failed (\"no reply to command 0x67\"): 8 commands in flight over USB. Clearer upload timeout message."
   },
   "control": {
-    "version": "1.0.94",
+    "version": "1.0.95",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "LED strip no longer flashes during tests: more RMT memory and the highest interrupt priority for the strip, frames re-sent only when they change, and the lit/unlit limit has hysteresis (lit from 100 g, dark below 60 g). Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
+    "notes": "LED strip: load cells at the edge of the pressure area no longer flicker during tests (a cell lights after 0.3 s at 150 g and goes back after 1 s below 50 g; lit cells start at a clearly visible level). Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",

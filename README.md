@@ -5,7 +5,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 | Part | Latest | File |
 |---|---|---|
 | App (Windows) | **1.3.13** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.94** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| Control board firmware | **1.0.95** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,12 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### Control firmware 1.0.95 — 2026-12-07
+- LED strip: the LEDs at the edges of the pressure area no longer flicker during tests.
+  - A load cell's LEDs light only after it has read 150 g or more for 0.3 s, and go back only after it has read less than 50 g for 1 s. Readings in between keep the current state.
+  - A lit cell starts at 10 % of the way from the zero colour to the maximum colour, so lightly loaded cells are clearly lit instead of sitting at the lowest LED levels, where WS2812 LEDs visibly flicker.
+- App unchanged (1.3.13).
 
 ### Control firmware 1.0.94 — 2026-12-07
 - LED strip during tests: LEDs no longer flash now and then.
