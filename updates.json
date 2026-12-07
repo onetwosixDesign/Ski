@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.3.8",
+    "version": "1.3.9",
     "file": "SkiTester.exe",
-    "notes": "Wi-Fi: 48 commands in flight for firmware updates and the speed test (control 1.0.88); speed test shows signal and tester free memory."
+    "notes": "Fix: Wi-Fi speed test and Wi-Fi firmware updates failed with control 1.0.88 (24 commands in flight again). Shows the tester memory on the Wi-Fi card and after a failed speed test."
   },
   "control": {
-    "version": "1.0.88",
+    "version": "1.0.89",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Faster Wi-Fi: larger Wi-Fi buffers and TCP window (23 KB instead of 5.7 KB), Bluetooth advertises less often so Wi-Fi gets more radio time, 64-command queue. Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
+    "notes": "Fix for 1.0.88: Wi-Fi buffers back to the 1.0.87 sizes (1.0.88 ran short of memory), TCP window 11.5 KB (2x 1.0.87), replies wait briefly instead of being lost when the network buffers are full, memory diagnostics. Install over USB if a Wi-Fi update fails. Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",

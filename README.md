@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.8** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.88** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.9** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.89** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,12 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.9 and control firmware 1.0.89 — 2026-12-07
+- **Fix:** with control 1.0.88 the Wi-Fi speed test and firmware updates over Wi-Fi failed ("no reply to command 0x67"). 1.0.88's larger Wi-Fi buffers and 48 commands in flight used more memory than the tester has to spare. 1.0.89 returns to the 1.0.87 Wi-Fi buffer sizes and keeps a TCP window twice the 1.0.87 size (11.5 KB); the app keeps 24 commands in flight.
+- A reply that cannot be sent at once (network buffers full) now waits briefly instead of being lost.
+- The Wi-Fi card shows the tester's free memory, the lowest since start and any lost Wi-Fi replies; a failed speed test shows them too.
+- **Install 1.0.89 over USB** (Device → Connection: USB → Firmware update → Control board from GitHub) if an update over Wi-Fi fails.
 
 ### App 1.3.8 and control firmware 1.0.88 — 2026-12-07
 - Faster Wi-Fi. The tester's TCP window was 5.7 KB, which limits a connection to about 50 KB/s at a typical Wi-Fi round trip; it is now 23 KB, with more Wi-Fi buffers and a larger block-ack window. If the tester lacks memory for the larger buffers it starts Wi-Fi with the old sizes.
