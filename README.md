@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.0** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.80** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.1** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.81** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.1 and control firmware 1.0.81 — 2026-12-07
+- Wi-Fi set-up: **Scan** on the Device page (Wi-Fi network card) lists the networks the tester itself can see, with signal strength and security; pick yours to fill in the name. A network that is not listed is out of reach (5 GHz only, or too far).
+- When the tester cannot join, the app now says why: network not found, wrong password, security type not supported, weak signal, or refused by the router (instead of one combined message).
+- The tester now also joins WPA3 networks that need the newer handshake (common on Wi-Fi 6 routers) and picks the strongest access point of the network (mesh systems).
 
 ### Control firmware 1.0.80 (and bridge 1.0.79) — 2026-12-04
 - Fix: installing the larger Wi-Fi firmware (1.0.77 and later, about 1.3 MB) failed at "Verifying uploaded firmware". The tester checks the uploaded file in one go; for a file this size the check took over 2 s and the watchdog restarted the tester. From 1.0.79 the check pauses briefly while it runs.
