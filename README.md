@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.2** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.82** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.3** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.84** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.3 and control firmware 1.0.84 — 2026-12-07
+- LED strip: at the end of a test the strip keeps the picture of the compressed area still until the next action (new test, Release load, Up/Down, STOP). Before, LEDs on lightly loaded or noisy load cells flashed while the ski stayed loaded. During a test a load cell that misses readings keeps its colour for up to 1.5 s (was 0.5 s).
+- Wi-Fi (from 1.0.83, not published separately): when an access point accepts the tester and then disconnects it before it gets an address (reason code 36 "station leaving", and similar), the tester now counts that as a failed attempt and tries the compatibility modes (Wi-Fi 4 only, then Wi-Fi 4 without PMF/fast roaming). In 1.0.82 only outright refusals did.
+- The Wi-Fi card explains these codes in plain words (band steering to 5 GHz, minimum-signal rules, MAC filters or device limits) instead of showing only the number.
 
 ### App 1.3.2 and control firmware 1.0.82 — 2026-12-07
 - Wi-Fi works with more office networks. When an access point refuses the tester twice, it tries compatibility modes in turn: Wi-Fi 4 only (some office access points refuse Wi-Fi 6 devices), then Wi-Fi 4 without protected management frames and fast roaming (older WPA2 access points). The mode that works is kept.
