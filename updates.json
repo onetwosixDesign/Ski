@@ -1,8 +1,8 @@
 {
   "app": {
-    "version": "1.3.4",
+    "version": "1.3.5",
     "file": "SkiTester.exe",
-    "notes": "Wi-Fi card shows the tester MAC address and how far the last attempt got (for office IT); waits up to 2 minutes while the tester tries all modes (control 1.0.85)."
+    "notes": "Over USB the app shows the tester's Wi-Fi state live (header and Device page). Wi-Fi search explains why no tester answered and checks the tester's last address."
   },
   "control": {
     "version": "1.0.85",
