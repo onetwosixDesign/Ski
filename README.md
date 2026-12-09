@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.15** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.96** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.16** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.97** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,12 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.16 and control firmware 1.0.97 — 2026-12-09
+- **Service Up/Down** on Settings → Actuator: hold-to-run buttons to test the actuator, with an adjustable drive (default 30 %).
+  - They bypass every limit: force limit, load cell overload, calibration, sensor checks, arming and timeouts. Use them with no ski on the bed.
+  - Still stopped by the E-stop, by releasing the button and by losing the PC connection (2 s). Not available during a test, calibration or firmware update.
+- Requires app 1.3.16 and control firmware 1.0.97 for the service buttons; everything else is unchanged.
 
 ### App 1.3.15 and control firmware 1.0.96 — 2026-12-09
 - **Main load cell 100 / 200 kg:** Calibration page → *Main load cell · capacity and multi-point calibration* sets the capacity of the fitted main load cell. With 100 kg, tests go up to 120 kgf as before; with 200 kg, up to 200 kgf (force limit and slow-drive settings follow). Changing the capacity clears the main calibration.
