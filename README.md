@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.16** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.97** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.17** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.98** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,10 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.17 and control firmware 1.0.98 — 2026-12-09
+- Removed the service Up/Down buttons from Settings → Actuator (added in 1.3.16 / 1.0.97); the firmware no longer accepts the service command. Use the Up / Down buttons on the Test page.
+- Calibration page: the main load cell's live reading no longer jumps up and down (the text is updated in one go, in short lines of fixed count).
 
 ### App 1.3.16 and control firmware 1.0.97 — 2026-12-09
 - **Service Up/Down** on Settings → Actuator: hold-to-run buttons to test the actuator, with an adjustable drive (default 30 %).
