@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.14** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.95** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.15** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.96** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,16 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.15 and control firmware 1.0.96 — 2026-12-09
+- **Main load cell 100 / 200 kg:** Calibration page → *Main load cell · capacity and multi-point calibration* sets the capacity of the fitted main load cell. With 100 kg, tests go up to 120 kgf as before; with 200 kg, up to 200 kgf (force limit and slow-drive settings follow). Changing the capacity clears the main calibration.
+- **Multi-point calibration with dead weights:** measure the zero, then up to 10 reference weights (up to 110 % of capacity), and save with either method:
+  - *Best-fit straight line* through all points (averages small reference errors), or
+  - *Piecewise linear* (exact at every weight, corrects non-linearity of the load cell).
+  The app shows the error of each point for both methods; the method can be switched later without measuring again. The classic Zero / Span remains as a one-point calibration.
+- **Re-zero (keep span):** shifts the saved main calibration to a new zero. Auto zero of the main load cell now uses it (Zero + Save used to fail because Zero cleared the span).
+- The continuous test stream carries the calibration table so the app converts main readings exactly as the tester.
+- Requires app 1.3.15 for the new calibration screen; older apps keep working with 1.0.96 (classic Zero / Span, 120 kgf).
 
 ### App 1.3.14 — 2026-12-07
 - Fix: during a test over Wi-Fi (or slow Bluetooth) the live load distribution showed red blocks of 15 load cells ("no valid reading"). The app read one daughter board per poll, so each board was refreshed only every 8 polls; on a slow link (one poll a second) that took longer than the 5 s after which a reading counts as stale. The app now reads all boards in one round trip each poll. Saved test results were not affected (the tester records them itself).
