@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.19** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.100** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.21** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.102** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,14 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.21 and control firmware 1.0.102 — 2026-12-10
+- Stepped tests can now record up to **300 steps** (120 before), so a test to 125 kgf — or up to 300 kgf — works in 1 kgf steps. The tester keeps each step's load cell forces more compactly to make room; the continuous-test buffer is 78 KB (96 KB before).
+- Needs control firmware 1.0.102; with older firmware the app keeps the 120-step limit.
+
+### App 1.3.20 and control firmware 1.0.101 — 2026-12-10
+- With the **200 kg main load cell**, tests now go up to **300 kgf** (150 % of the cell's rating; 200 kgf before). The 100 kg cell stays at 120 kgf. Set the force limit in Settings → Test procedure; check that the load cell's safe overload, the actuator, the frame and the supply are rated for the force.
+- Fix: the Test page refused single tests above 120 kgf ("Use a whole force from 1 to 120 kgf") even with the 200 kg cell; the limit now follows the load cell.
 
 ### App 1.3.19 and control firmware 1.0.100 — 2026-12-10
 - **Force factor** for the main load cell on the Calibration page (main load cell calibration card): a coefficient from 0.5000 to 2.0000 (default 1.0000) that multiplies every calibrated main force, for fine tuning against a reference. To tune: load a known reference, then factor = reference ÷ reading × current factor, and press *Apply factor*.
