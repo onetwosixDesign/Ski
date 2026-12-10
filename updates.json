@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.3.17",
+    "version": "1.3.18",
     "file": "SkiTester.exe",
-    "notes": "Calibration page: the main load cell live reading no longer jumps. Service Up/Down buttons on Settings → Actuator removed. Includes 1.3.15: main load cell 100/200 kg and multi-point calibration."
+    "notes": "Main load cell calibration: new default method \"Zero + span (previous method)\"; the best-fit line now passes through the zero. Needs control firmware 1.0.99 for the calibration card."
   },
   "control": {
-    "version": "1.0.98",
+    "version": "1.0.99",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Service Up/Down command (1.0.97) removed. Includes 1.0.96: main load cell 100/200 kg and multi-point calibration. Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
+    "notes": "Main load cell calibration method \"zero + span\" (as the classic Zero/Span); best-fit line through the measured zero (older best-fit calibrations re-fitted at start-up). Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",

@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.17** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.98** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.18** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.99** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,12 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.18 and control firmware 1.0.99 — 2026-12-10
+- Main load cell calibration card: new method **Zero + span (previous method)**, now the default. It is a straight line through the measured zero and the heaviest reference weight, calculated exactly like the Zero / Span buttons.
+- **Best-fit straight line** now always passes through the measured zero, so an empty load cell reads 0 g (in 1.0.96–1.0.98 the line could miss the zero by a few hundred grams). A best-fit calibration saved with 1.0.96–1.0.98 is re-fitted through the zero when the tester starts.
+- The point table shows the error of each weight for all three methods; any method can be applied to the saved points without measuring again.
+- The calibration card needs control firmware 1.0.99; the Zero / Span buttons work with any firmware.
 
 ### App 1.3.17 and control firmware 1.0.98 — 2026-12-09
 - Removed the service Up/Down buttons from Settings → Actuator (added in 1.3.16 / 1.0.97); the firmware no longer accepts the service command. Use the Up / Down buttons on the Test page.
