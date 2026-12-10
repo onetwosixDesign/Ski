@@ -4,7 +4,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.22** | [SkiTester.exe](SkiTester.exe) |
+| App (Windows) | **1.3.23** | [SkiTester.exe](SkiTester.exe) |
 | Control board firmware | **1.0.102** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.23 — 2026-12-10
+- Fix: when a test ended, reading its results sometimes failed with "Connection/acquisition failed: invalid result count" and the app disconnected. The app's check on the number of recorded steps was stricter than the tester (101, or 121 when the firmware version had not been read); it now accepts every count the tester can produce (up to 301).
+- A failed result download no longer disconnects the tester: the app retries a few times and, if it still fails, keeps the connection and asks to run the test again.
+- Control firmware unchanged (1.0.102).
 
 ### App 1.3.22 — 2026-12-10
 - Test page: the body weight limit follows the main load cell — up to 120 kg with the 100 kg cell, up to 300 kg with the 200 kg cell (it was fixed at 150 kg). The full test loads up to the body weight. A saved result keeps its own body weight.
