@@ -4,7 +4,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.21** | [SkiTester.exe](SkiTester.exe) |
+| App (Windows) | **1.3.22** | [SkiTester.exe](SkiTester.exe) |
 | Control board firmware | **1.0.102** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
@@ -16,6 +16,10 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.22 — 2026-12-10
+- Test page: the body weight limit follows the main load cell — up to 120 kg with the 100 kg cell, up to 300 kg with the 200 kg cell (it was fixed at 150 kg). The full test loads up to the body weight. A saved result keeps its own body weight.
+- Control firmware unchanged (1.0.102).
 
 ### App 1.3.21 and control firmware 1.0.102 — 2026-12-10
 - Stepped tests can now record up to **300 steps** (120 before), so a test to 125 kgf — or up to 300 kgf — works in 1 kgf steps. The tester keeps each step's load cell forces more compactly to make room; the continuous-test buffer is 78 KB (96 KB before).
