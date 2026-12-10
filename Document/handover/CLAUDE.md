@@ -10,8 +10,8 @@ balance point; the app shows how the load spreads along the ski (wax pocket, tip
 
 | Part | Hardware | Software | Current release |
 | --- | --- | --- | --- |
-| Desktop app | Windows 10/11 x64 PC | C# .NET 8, WinUI 3 (SkiTester.exe) | app 1.3.14 |
-| Control board | ESP32-C6, TMI8140 H-bridge, main HX711, WS2812 strip (360 LEDs) | ESP-IDF 6.1, FreeRTOS, C | control 1.0.95 |
+| Desktop app | Windows 10/11 x64 PC | C# .NET 8, WinUI 3 (SkiTester.exe) | app 1.3.24 |
+| Control board | ESP32-C6, TMI8140 H-bridge, main HX711, WS2812 strip (360 LEDs) | ESP-IDF 6.1, FreeRTOS, C | control 1.0.102 |
 | Daughter boards (x8) | STM32G070CBT6 + 15 HX711 each | bare-metal C, own bootloader | daughter 1.0.5 |
 
 Links: app <-> control board over USB (USB Serial/JTAG), Bluetooth LE or Wi-Fi (TCP 4010, UDP discovery 4011).
@@ -43,8 +43,8 @@ the firmware project; copy it there for signing builds.
 
 | Part | Constant | File |
 | --- | --- | --- |
-| App | `AppInfo.Version = "1.3.14"` | Updates.cs (SkiTester.Core) |
-| Control | `CONTROL_SOFTWARE_REVISION 0x0001005F` (1.0.95) | main.c (bridge build under `#ifdef SKI_NO_WIFI` stays 0x1004F = 1.0.79) |
+| App | `AppInfo.Version = "1.3.24"` | Updates.cs (SkiTester.Core) |
+| Control | `CONTROL_SOFTWARE_REVISION 0x00010066` (1.0.102) | main.c (bridge build under `#ifdef SKI_NO_WIFI` stays 0x1004F = 1.0.79) |
 | Daughter | `SKI_APP_VERSION 0x00010005u` (1.0.5) | app.c |
 
 Versions are compared numerically (1.3.10 > 1.3.9). **Never reuse a version number that is already on GitHub** –
@@ -55,7 +55,7 @@ check `https://raw.githubusercontent.com/onetwosixDesign/Ski/main/updates.json` 
 App:
 - `dotnet build` / `build.ps1` (full) or `build-compact.ps1` (single SkiTester.exe: launcher embedding the
   Brotli-compressed native app), `smoke.ps1` for a UI smoke run.
-- Checks: `dotnet run -c Release --project SkiTester.Checks` – **all 680 checks must pass** before a release.
+- Checks: `dotnet run -c Release --project SkiTester.Checks` – **all 717 checks must pass** before a release.
 
 Control board:
 - ESP-IDF 6.1: `idf.py -B build-idf61 build` (or build.ps1). Bridge (no Wi-Fi): `idf.py -B build-bridge -DSKI_NO_WIFI=1 build`.
@@ -76,7 +76,13 @@ python raw_manifest.py --image <bin> --target control|daughter --version 0x1XXXX
 
 ## 6. Release (GitHub, no GitHub Releases)
 
-Repository `github.com/onetwosixDesign/Ski` (public). Files have fixed names and are overwritten each release:
+From app 1.3.24 the update repository is **`github.com/XCPatrick/XC-Expertise` (private)**, files at its top level
+(onetwosixDesign/Ski, public, until 1.3.23; it got a last switch-over release 1.3.24). The app reads it through the
+GitHub contents API with a fine-grained read-only token built in: `tools/make_update_access.py <token file>` writes
+`private/update-access.bin` (git-ignored, scrambled), embedded by SkiTester.Core.csproj; the app checks
+`UpdateAccess.Token`. The token is in `handover/update-token/update-token.txt` (secret). **When the token expires,
+updates stop**: create a new one, rebuild with it and install that app by hand on each PC. Without the .bin the app
+builds for a public repo (no token). Files have fixed names and are overwritten each release:
 - `SkiTester.exe` (top folder)
 - `firmware/ski-control.bin` + `ski-control.manifest.json` + `ski-control-full.hex`
 - `firmware/ski-control-bridge.bin` + manifest (bridge 1.0.79 for testers on control <= 1.0.76)
@@ -103,6 +109,18 @@ Field procedure: see the update SOP PDF.
   (on >= 150 g for 0.3 s, off < 50 g for 1 s). If flicker returns, the next step is an SPI+DMA WS2812 driver.
 - **Daughter flash**: never erase 0x0801F000-0x0801FFFF (calibration). SAVE pauses UART RX DMA; the control board
   leaves an 80 ms quiet window. Record layout is 208 bytes (static_assert).
+- **Main load cell (1.0.96 / app 1.3.15)**: capacity 100 or 200 kg (NVS `main_kg`) sets the highest test force
+  (120 kgf; 200 kg cell: 300 kgf = 150 % from 1.0.101, 200 kgf before). Multi-point calibration (MAIN_MP 0x68): zero + up to 10 dead weights, method 2 zero + span
+  (default, = classic Zero/Span), 0 best-fit line through the zero (1.0.99; free intercept before) or 1 piecewise linear, NVS `force_mp` paired with `force_cal` by generation. The maths in main.c (`main_grams`,
+  `mp_fit`, `mp_valid`) and MainCalibration.cs must stay identical (cross-checked on 3000 random cases at release).
+  Force factor (1.0.100, MAIN_MP [9], NVS `main_factor`, ppm 0.5-2.0) multiplies every calibrated main force after
+  the method (main_grams = main_grams_raw x ppm / 1e6); the stream type-6 record carries it after the points.
+  The read reply is exactly 191 bytes at the maximum (23 + 21 x 8) - do not add fields without splitting it.
+  The continuous stream carries the table as record type 6. Stepped tests: up to 300 steps from 1.0.102
+  (SKI_MAX_STEPS 300; TestResult cells are int16 grams so 301 results fit; stream ring cut from 96 KB to 78 KB
+  to keep the heap unchanged; READ_RESULT takes a 3rd byte for indexes above 255).
+- **Service Up/Down** existed only in control 1.0.97 / app 1.3.16 (FACTORY action 8) and was removed in 1.0.98 /
+  1.3.17 at the user's request (it did not work for them). Action 8 is refused again.
 - **Security**: the deployment key (HMAC-SHA256, symmetric) is in every daughter bootloader and the control board's
   factory_key partition / NVS. Never commit it, paste it into chats, or upload it. Losing it means testers in the
   field can no longer be updated over the app (only by cable flashing).
@@ -111,12 +129,13 @@ Field procedure: see the update SOP PDF.
 
 ## 8. Open items at handover
 
-- Not verified on hardware by the developer: control 1.0.49-1.0.95, daughter 1.0.4-1.0.5, app 1.1.x-1.3.14
+- Not verified on hardware by the developer: control 1.0.49-1.0.102, daughter 1.0.4-1.0.5, app 1.1.x-1.3.24
   (Wi-Fi firmware update with 1.0.93+, LED edge flicker fix 1.0.95). Test on one tester first.
 - SkiTester.exe is not code-signed: Windows Smart App Control blocks it. Needs a code-signing certificate.
 - Wi-Fi discovery fails on networks with client isolation (type the IP address instead).
 - Production security hardening not done: ESP32 secure boot / flash encryption, STM32 read-out protection, anti-rollback.
-- App 1.3.14 is pending upload to GitHub if not yet published (GitHub has app 1.3.13, control 1.0.95, daughter 1.0.5).
+- onetwosixDesign/Ski has app 1.3.23, control 1.0.102, daughter 1.0.5. App 1.3.24 (updates from XCPatrick/XC-Expertise)
+  built; to upload to XC-Expertise (all files) and to onetwosixDesign/Ski (switch-over). Not tested on hardware.
 
 ## 9. How to work on a task (for Claude)
 
