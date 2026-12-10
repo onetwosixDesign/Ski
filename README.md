@@ -4,8 +4,8 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.18** | [SkiTester.exe](SkiTester.exe) |
-| Control board firmware | **1.0.99** | [firmware/ski-control.bin](firmware/ski-control.bin) |
+| App (Windows) | **1.3.19** | [SkiTester.exe](SkiTester.exe) |
+| Control board firmware | **1.0.100** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
 ## Install and update
@@ -16,6 +16,11 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.19 and control firmware 1.0.100 — 2026-12-10
+- **Force factor** for the main load cell on the Calibration page (main load cell calibration card): a coefficient from 0.5000 to 2.0000 (default 1.0000) that multiplies every calibrated main force, for fine tuning against a reference. To tune: load a known reference, then factor = reference ÷ reading × current factor, and press *Apply factor*.
+- The factor is stored on the tester and applies to tests, limits and the continuous test data (the app converts recorded readings with it). Changing the load cell capacity resets it to 1.0.
+- Needs control firmware 1.0.100.
 
 ### App 1.3.18 and control firmware 1.0.99 — 2026-12-10
 - Main load cell calibration card: new method **Zero + span (previous method)**, now the default. It is a straight line through the measured zero and the heaviest reference weight, calculated exactly like the Zero / Span buttons.

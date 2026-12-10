@@ -1,14 +1,14 @@
 {
   "app": {
-    "version": "1.3.18",
+    "version": "1.3.19",
     "file": "SkiTester.exe",
-    "notes": "Main load cell calibration: new default method \"Zero + span (previous method)\"; the best-fit line now passes through the zero. Needs control firmware 1.0.99 for the calibration card."
+    "notes": "Calibration page: force factor for the main load cell (0.5–2.0) to fine-tune the calibrated force. Needs control firmware 1.0.100."
   },
   "control": {
-    "version": "1.0.99",
+    "version": "1.0.100",
     "bin": "firmware/ski-control.bin",
     "manifest": "firmware/ski-control.manifest.json",
-    "notes": "Main load cell calibration method \"zero + span\" (as the classic Zero/Span); best-fit line through the measured zero (older best-fit calibrations re-fitted at start-up). Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
+    "notes": "Main load cell force factor (0.5–2.0, stored on the tester) applied to every calibrated main force. Includes the 100/200 kg setting and the zero + span / best-fit / piecewise calibration. Testers on 1.0.76 or older: install firmware/ski-control-bridge.bin first. Bundles daughter 1.0.5."
   },
   "daughter": {
     "version": "1.0.5",
