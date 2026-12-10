@@ -1,8 +1,8 @@
 {
   "app": {
-    "version": "1.3.23",
+    "version": "1.3.24",
     "file": "SkiTester.exe",
-    "notes": "Fix: \"invalid result count\" and a disconnect when a long test ended; a failed result download is retried and no longer disconnects. Includes 1.3.22: body weight limit follows the main load cell."
+    "notes": "Moves app and firmware updates to the private repository XCPatrick/XC-Expertise. Install this version to keep receiving updates."
   },
   "control": {
     "version": "1.0.102",

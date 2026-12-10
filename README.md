@@ -4,7 +4,7 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 
 | Part | Latest | File |
 |---|---|---|
-| App (Windows) | **1.3.23** | [SkiTester.exe](SkiTester.exe) |
+| App (Windows) | **1.3.24** | [SkiTester.exe](SkiTester.exe) |
 | Control board firmware | **1.0.102** | [firmware/ski-control.bin](firmware/ski-control.bin) |
 | Daughter board firmware | **1.0.5** | [firmware/ski-daughter.bin](firmware/ski-daughter.bin) |
 
@@ -16,6 +16,10 @@ Desktop app and firmware for the Onetwosix Ski Tester.
 - File names carry no revision: each update replaces `SkiTester.exe`, `firmware/ski-control.*` and `firmware/ski-daughter.*`. The revisions are in the table above and the change log below (and in `updates.json`, which the app reads to compare versions). Earlier revisions are in the repository history.
 
 ## Change log
+
+### App 1.3.24 — 2026-12-10 — updates have moved
+- From this version on, the app takes its updates from the private repository **XCPatrick/XC-Expertise**. Installing 1.3.24 (Settings → Updates) switches the app over; nothing else to do. This repository no longer receives updates.
+- Firmware unchanged (control 1.0.102, daughter 1.0.5).
 
 ### App 1.3.23 — 2026-12-10
 - Fix: when a test ended, reading its results sometimes failed with "Connection/acquisition failed: invalid result count" and the app disconnected. The app's check on the number of recorded steps was stricter than the tester (101, or 121 when the firmware version had not been read); it now accepts every count the tester can produce (up to 301).
